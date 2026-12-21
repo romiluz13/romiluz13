@@ -9,3 +9,4 @@
 .windsurf/
 .github/skills/
 assets/
+__pycache__/

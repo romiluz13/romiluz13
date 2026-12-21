@@ -1,48 +1,30 @@
-<p align="center">
-  <img src="evidence-lab-header.svg" width="100%" alt="Rom Iluz - Agentic engineering with evidence. Build, remember, check." />
-</p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="art/hero-dark.svg"><img src="art/hero-light.svg" width="100%" alt="Rom Iluz. A year of GitHub contributions stands up as a 3D skyline, then its blocks rebuild themselves as the name Rom Iluz, a loop, a database and a checkmark."></picture></p>
 
-<p align="center">
-  <a href="https://github.com/romiluz13/cc10x">Execution</a> &nbsp; / &nbsp;
-  <a href="https://github.com/romiluz13/jevmory">Memory</a> &nbsp; / &nbsp;
-  <a href="https://github.com/romiluz13/llm-friendly-bench">Measurement</a>
-</p>
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/romiluz13/cc10x"><picture><source media="(prefers-color-scheme: dark)" srcset="art/cc10x-dark.svg"><img src="art/cc10x-light.svg" width="100%" alt="Blocks lap a track, changing colour, until a gate opens for them"></picture></a><br><b><a href="https://github.com/romiluz13/cc10x">cc10x</a></b> &nbsp;167 stars<br>Loops for Claude Code. Work goes round until the evidence passes the gate.</td>
+<td width="50%" valign="top"><a href="https://github.com/romiluz13/mifal"><picture><source media="(prefers-color-scheme: dark)" srcset="art/mifal-dark.svg"><img src="art/mifal-light.svg" width="100%" alt="Five streams of blocks meet one gate; one block is thrown out"></picture></a><br><b><a href="https://github.com/romiluz13/mifal">mifal</a></b> &nbsp;49 stars<br>One engineering workflow for five coding agents. A record without its evidence is refused.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/romiluz13/Memongo"><picture><source media="(prefers-color-scheme: dark)" srcset="art/Memongo-dark.svg"><img src="art/Memongo-light.svg" width="100%" alt="Blocks rain into a database and one comes back out"></picture></a><br><b><a href="https://github.com/romiluz13/Memongo">Memongo</a></b> &nbsp;34 stars<br>Long-term memory for AI agents, native to MongoDB.</td>
+<td width="50%" valign="top"><a href="https://github.com/romiluz13/jevmory"><picture><source media="(prefers-color-scheme: dark)" srcset="art/jevmory-dark.svg"><img src="art/jevmory-light.svg" width="100%" alt="Lines of blocks are checked one by one; three turn red and are pulled out"></picture></a><br><b><a href="https://github.com/romiluz13/jevmory">jevmory</a></b> &nbsp;13 stars<br>Audits what your agent remembers. Every fact is a verbatim quote with a receipt.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/romiluz13/Hybrid-Search-RAG"><picture><source media="(prefers-color-scheme: dark)" srcset="art/Hybrid-Search-RAG-dark.svg"><img src="art/Hybrid-Search-RAG-light.svg" width="100%" alt="A scattered cloud and an ordered grid of blocks merge into one ranked chart"></picture></a><br><b><a href="https://github.com/romiluz13/Hybrid-Search-RAG">Hybrid-Search-RAG</a></b> &nbsp;68 stars<br>A Python starter that merges vector and full-text search into one ranking.</td>
+<td width="50%" valign="top"><a href="https://github.com/romiluz13/hyperadar"><picture><source media="(prefers-color-scheme: dark)" srcset="art/hyperadar-dark.svg"><img src="art/hyperadar-light.svg" width="100%" alt="A pulse crosses a field of blocks and lights up the few tall ones"></picture></a><br><b><a href="https://github.com/romiluz13/hyperadar">hyperadar</a></b> &nbsp;4 stars<br>Six agents scan AI dev news and publish what’s real. Live at <a href="https://hyperadar.today">hyperadar.today</a>.</td>
+</tr>
+</table>
 
-I build open-source tools for coding agents, with a focus on the gap between what an agent claims and what the evidence shows.
+Also here: [ClawMongo](https://github.com/romiluz13/ClawMongo), [whatsapp_ai](https://github.com/romiluz13/whatsapp_ai), [pi-agent-skills](https://github.com/romiluz13/pi-agent-skills) and [llm-friendly-bench](https://github.com/romiluz13/llm-friendly-bench).
 
-## Start here
+Say hello on [LinkedIn](https://www.linkedin.com/in/rom-iluz) or at [rom@iluz.net](mailto:rom@iluz.net).
 
-<p>
-<a href="https://github.com/romiluz13/cc10x"><img src="https://img.shields.io/badge/cc10x-152235?style=for-the-badge&logo=github&logoColor=ffbf69" alt="cc10x" /> <img src="https://img.shields.io/github/stars/romiluz13/cc10x?style=for-the-badge&label=stars&labelColor=152235&color=ffbf69" alt="cc10x GitHub stars" /></a>
-</p>
+<details>
+<summary>How does this page move?</summary>
+<br>
 
-<p>
-<a href="https://github.com/romiluz13/Hybrid-Search-RAG"><img src="https://img.shields.io/badge/Hybrid--Search--RAG-152235?style=for-the-badge&logo=github&logoColor=80dbc4" alt="Hybrid-Search-RAG" /> <img src="https://img.shields.io/github/stars/romiluz13/Hybrid-Search-RAG?style=for-the-badge&label=stars&labelColor=152235&color=80dbc4" alt="Hybrid-Search-RAG GitHub stars" /></a>
-</p>
+There is no video and no JavaScript. Each picture is one SVG file, and the 3D is real: every block has a position in space, seen through a fixed camera. In the top picture the same blocks form all five shapes. They are matched by distance from the camera, so each shape is layered correctly without a 3D engine.
 
-<p>
-<a href="https://github.com/romiluz13/whatsapp_ai"><img src="https://img.shields.io/badge/whatsapp__ai-152235?style=for-the-badge&logo=github&logoColor=b4a0e7" alt="whatsapp_ai" /> <img src="https://img.shields.io/github/stars/romiluz13/whatsapp_ai?style=for-the-badge&label=stars&labelColor=152235&color=b4a0e7" alt="whatsapp_ai GitHub stars" /></a>
-</p>
+The skyline is my actual contribution graph, where taller means busier. A [small Python script](studio) redraws it every week.
 
-<p>
-<a href="https://github.com/romiluz13/ClawMongo"><img src="https://img.shields.io/badge/ClawMongo-152235?style=for-the-badge&logo=github&logoColor=ffbf69" alt="ClawMongo" /> <img src="https://img.shields.io/github/stars/romiluz13/ClawMongo?style=for-the-badge&label=stars&labelColor=152235&color=ffbf69" alt="ClawMongo GitHub stars" /></a>
-</p>
-
-<p>
-<a href="https://github.com/romiluz13/Memongo"><img src="https://img.shields.io/badge/Memongo-152235?style=for-the-badge&logo=github&logoColor=80dbc4" alt="Memongo" /> <img src="https://img.shields.io/github/stars/romiluz13/Memongo?style=for-the-badge&label=stars&labelColor=152235&color=80dbc4" alt="Memongo GitHub stars" /></a>
-</p>
-
-<p>
-<a href="https://github.com/romiluz13/pi-agent-skills"><img src="https://img.shields.io/badge/pi--agent--skills-152235?style=for-the-badge&logo=github&logoColor=b4a0e7" alt="pi-agent-skills" /> <img src="https://img.shields.io/github/stars/romiluz13/pi-agent-skills?style=for-the-badge&label=stars&labelColor=152235&color=b4a0e7" alt="pi-agent-skills GitHub stars" /></a>
-</p>
-
-## MongoDB and retrieval
-
-[Hybrid-Search-RAG](https://github.com/romiluz13/Hybrid-Search-RAG) and [Memongo](https://github.com/romiluz13/Memongo) - retrieval and persistent agent memory.
-
----
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/rom-iluz">LinkedIn</a> &nbsp; / &nbsp;
-  <a href="mailto:rom@iluz.net">Email</a>
-</p>
+</details>
