@@ -2,7 +2,7 @@
 import math
 import random
 
-from voxel import Scene, depth, text, visible
+from voxel import Scene, depth, project, text, visible
 
 LETTERS = {
     "R": ["#######..", "########.", "###..####", "###...###", "###..####", "########.",
@@ -16,18 +16,21 @@ LETTERS = {
     "Z": ["##########"] * 3 + [".....####.", "....####..", "...####...", "..####....", ".####.....", "####......"]
          + ["##########"] * 3,
 }
-PITCH = 1.6
-WIDTH = 53 * PITCH
+SPACING = 1.6
+WIDTH = 53 * SPACING
 SECONDS = 34
 CENTER = 54
+
+
+def activity_color(count):
+    return "blue" if count < 4 else "mint" if count < 13 else "gold" if count < 40 else "red"
 
 
 def skyline(days):
     cells = []
     for i, count in enumerate(days):
-        x, z = (i // 7) * PITCH, (i % 7) * PITCH
-        color = "blue" if count < 4 else "mint" if count < 13 else "gold" if count < 40 else "red"
-        cells += [((x, y, z), color) for y in range(round(math.sqrt(count)))]
+        x, z = (i // 7) * SPACING, (i % 7) * SPACING
+        cells += [((x, y, z), activity_color(count)) for y in range(round(math.sqrt(count)))]
     return cells
 
 
@@ -93,32 +96,33 @@ GLIDE, OUT, IN = "cubic-bezier(.6,0,.2,1)", "cubic-bezier(.6,0,.85,.6)", "cubic-
 
 def hero(data, theme):
     scene = Scene(1520, 800, (22, 705), 17, theme, "Rom Iluz, built from a year of GitHub contributions")
-    days = data["days"][-371:]
+    days = data["days"]
+    while len(days) > 371:
+        days = days[7:]
     for i, count in enumerate(days):
-        color = "floor" if not count else "blue" if count < 4 else "mint" if count < 13 else "gold" if count < 40 else "red"
-        fade = "" if not count else ' opacity=".38"'
-        scene.body.append(scene.tile((i // 7) * PITCH, (i % 7) * PITCH, 1.3, 1.3, color).replace("/>", fade + "/>"))
+        color, fade = (activity_color(count), ' opacity=".38"') if count else ("floor", "")
+        scene.body.append(scene.tile((i // 7) * SPACING, (i % 7) * SPACING, 1.3, 1.3, color, fade))
 
-    shapes = {"s": skyline(days), "n": name_wall(), "l": loop(0), "d": database(0), "k": check()}
+    # s skyline, n name, l/m/o loop turning, d/e database closed and open, k check; r (below) is the swarm in between.
+    shapes = {"s": skyline(days), "n": name_wall(), "m": loop(0), "d": database(0), "k": check()}
     total = max(len(cells) for cells in shapes.values())
-    order = {key: sorted(cells, key=lambda cell: depth(cell[0])) for key, cells in shapes.items()}
-    pick = lambda cells: [cells[i * len(cells) // total] for i in range(total)]
-    base = shapes["l"]
-    rank = sorted(range(len(base)), key=lambda i: depth(base[i][0]))
-    for key, turn in (("m", -35), ("o", -70)):
-        turned = loop(turn)
-        order[key] = [turned[i] for i in rank]
-    flat = shapes["d"]
-    rank = sorted(range(len(flat)), key=lambda i: depth(flat[i][0]))
-    spread = database(2)
-    order["e"] = [spread[i] for i in rank]
-    placed = {key: pick(cells) for key, cells in order.items()}
+
+    def back_to_front(cells, rest):
+        """Paint order comes from the pose at rest. Small shapes repeat blocks to reach the shared total."""
+        rank = sorted(range(len(rest)), key=lambda i: depth(rest[i][0]))
+        return [cells[rank[i * len(rank) // total]] for i in range(total)]
+
+    placed = {key: back_to_front(cells, cells) for key, cells in shapes.items()}
+    # Past about 33 degrees from rest, neighbouring blocks would need a different paint order.
+    placed["l"], placed["o"] = (back_to_front(loop(turn), shapes["m"]) for turn in (30, -30))
+    placed["e"] = back_to_front(database(2), shapes["d"])
 
     timeline = [(0, "s", GLIDE), (6, "s", GLIDE), (13, "n", "linear"), (18, "n", OUT), (19, "p", IN), (20.5, "n", "linear"),
                 (29, "n", OUT), (32.5, "r", IN), (38, "l", "linear"), (43, "m", "linear"), (48, "o", OUT),
                 (51.5, "r", IN), (57, "d", GLIDE), (61, "e", GLIDE), (66, "d", OUT),
                 (69.5, "r", IN), (75, "k", "linear"), (89, "k", GLIDE), (97, "s", "linear"), (100, "s", "linear")]
-    pop = scene.delta((-0.6, 0.6, 2.2))
+    # Block positions are stored as tenths so whole numbers keep sub-pixel accuracy.
+    pop = ",".join(f"{v * scene.unit * 10:.0f}px" for v in project((-0.6, 0.6, 2.2)))
     frames = "".join(
         f"{t:g}%{{transform:translate(var(--{'n' if key == 'p' else key}))"
         f"{f' translate({pop})' if key == 'p' else ''};animation-timing-function:{ease}}}" for t, key, ease in timeline)
@@ -151,12 +155,5 @@ def hero(data, theme):
         scene.body.append(f'<g class="t{i}">'
                           + text(big.format(total=f"{data['total']:,}"), 24, 76, 66, "bold", scene.colors["ink"])
                           + text(small, 26, 126, 35, "regular", scene.colors["soft"]) + "</g>")
-    # Positions are stored as tenths so whole numbers keep sub-pixel accuracy.
-    scene.css = [css.replace(f"translate({pop})", "translate({})".format(tenfold(pop))) for css in scene.css]
-    svg = scene.render()
-    return svg.replace("</svg>", f'<g transform="scale(.1)">{"".join(blocks)}</g></svg>').replace(
-        '<g id="b">', '<g id="b" transform="scale(10)">')
-
-
-def tenfold(pair):
-    return ",".join(f"{float(v[:-2]) * 10:.0f}px" for v in pair.split(","))
+    scene.items.append((0, f'<g transform="scale(.1)">{"".join(blocks)}</g>'))
+    return scene.render(block_scale=10)

@@ -67,6 +67,24 @@ class Build(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual((Path(other) / "README.md").read_text(), "keep me")
 
+    def test_a_missing_project_is_refused_and_keeps_existing_files(self):
+        data = snapshot([3] * 371)
+        data["stars"]["renamed"] = data["stars"].pop("cc10x")
+        with tempfile.TemporaryDirectory() as other:
+            (Path(other) / "README.md").write_text("keep me")
+            self.assertNotEqual(build(data, other).returncode, 0)
+            self.assertEqual((Path(other) / "README.md").read_text(), "keep me")
+
+    def test_a_longer_calendar_drops_whole_weeks(self):
+        days = [0, 1, 4, 30, 144, 0, 9] * 53 + [2]
+        heroes = []
+        for part in (days, days[7:]):
+            data = snapshot(part) | {"total": 500}
+            with tempfile.TemporaryDirectory() as other:
+                build(data, other)
+                heroes.append((Path(other) / "art/hero-dark.svg").read_text())
+        self.assertEqual(heroes[0], heroes[1])
+
     def test_a_quiet_year_still_builds(self):
         with tempfile.TemporaryDirectory() as other:
             self.assertEqual(build(snapshot([0] * 370 + [1]), other).returncode, 0)

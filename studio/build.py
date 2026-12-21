@@ -3,15 +3,12 @@ import argparse
 import json
 import os
 import subprocess
-import sys
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "studio"))
-
-from dioramas import DIORAMAS  # noqa: E402
-from hero import hero  # noqa: E402
+from dioramas import DIORAMAS
+from hero import hero
 
 USER = "romiluz13"
 
@@ -19,7 +16,7 @@ USER = "romiluz13"
 def fetch():
     token = os.environ.get("GITHUB_TOKEN") or subprocess.run(
         ["gh", "auth", "token"], capture_output=True, text=True, check=True).stdout.strip()
-    repos = " ".join(f'r{i}:repository(owner:"{USER}",name:"{name}"){{name stargazerCount}}'
+    repos = " ".join(f'r{i}:repository(owner:"{USER}",name:"{name}"){{stargazerCount}}'
                      for i, name in enumerate(DIORAMAS))
     query = (f'{{user(login:"{USER}"){{contributionsCollection{{contributionCalendar{{totalContributions '
              f'weeks{{contributionDays{{contributionCount}}}}}}}}}} {repos}}}')
@@ -33,7 +30,7 @@ def fetch():
     calendar = result.pop("user")["contributionsCollection"]["contributionCalendar"]
     return {"total": calendar["totalContributions"],
             "days": [d["contributionCount"] for w in calendar["weeks"] for d in w["contributionDays"]],
-            "stars": {r["name"]: r["stargazerCount"] for r in result.values()}}
+            "stars": {name: result[f"r{i}"]["stargazerCount"] for i, name in enumerate(DIORAMAS)}}
 
 
 def main():
@@ -53,6 +50,8 @@ def main():
     readme = (ROOT / "studio/README.template.md").read_text()
     for name, stars in data["stars"].items():
         readme = readme.replace(f"{{{{stars:{name}}}}}", str(stars))
+    if "{{" in readme:
+        raise SystemExit("A project has no star count; keeping the current profile.")
     files["README.md"] = readme
 
     (args.out / "art").mkdir(parents=True, exist_ok=True)

@@ -37,10 +37,6 @@ def polygon(points):
     return "M" + "L".join(f"{round(x, 1):g} {round(y, 1):g}" for x, y in points) + "z"
 
 
-def text_width(text, size, weight):
-    return sum(GLYPHS[weight][c][0] for c in text) * size / 1000
-
-
 def text(string, x, y, size, weight, fill):
     pen, parts = 0, []
     for char in string:
@@ -65,13 +61,9 @@ class Scene:
         x, y = project(p)
         return f"{x * self.unit:.1f}px,{y * self.unit:.1f}px"
 
-    def name(self, prefix):
-        self.count += 1
-        return f"{prefix}{self.count}"
-
-    def tile(self, x, z, w, d, color, y=0):
-        corners = [(x, y, z), (x + w, y, z), (x + w, y, z + d), (x, y, z + d)]
-        return f'<path fill="{self.colors.get(color, color)}" d="{polygon(self.at(c) for c in corners)}"/>'
+    def tile(self, x, z, w, d, color, extra=""):
+        corners = [(x, 0, z), (x + w, 0, z), (x + w, 0, z + d), (x, 0, z + d)]
+        return f'<path fill="{self.colors[color]}" d="{polygon(self.at(c) for c in corners)}"{extra}/>'
 
     def block(self, p, color=None, extra=""):
         x, y = self.at(p)
@@ -88,7 +80,8 @@ class Scene:
 
     def motion(self, seconds, stops, delay=0, still=None):
         """stops: (percent, (dx, dy, dz), color or None, opacity, easing). Returns a class name."""
-        name = self.name("m")
+        self.count += 1
+        name = f"m{self.count}"
         frames = []
         for percent, move, color, opacity, ease in stops:
             tint = f"color:{self.colors[color]};" if color else ""
@@ -99,7 +92,7 @@ class Scene:
                         f".{name}{{{rest}animation:{name} {seconds}s {delay:g}s infinite backwards}}")
         return name
 
-    def render(self):
+    def render(self, block_scale=1):
         e = BLOCK
         unit = lambda *points: polygon((project(p)[0] * self.unit, project(p)[1] * self.unit) for p in points)
         top = unit((0, e, 0), (e, e, 0), (e, e, e), (0, e, e))
@@ -109,6 +102,6 @@ class Scene:
         still = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.width} {self.height}" role="img">'
                 f"<title>{self.title}</title><style>{''.join(self.css)}{still}</style>"
-                f'<defs><g id="b"><path fill="currentColor" d="{whole}"/><path fill="#fff" fill-opacity=".4" d="{top}"/>'
+                f'<defs><g id="b" transform="scale({block_scale})"><path fill="currentColor" d="{whole}"/><path fill="#fff" fill-opacity=".4" d="{top}"/>'
                 f'<path fill="#0a1033" fill-opacity=".34" d="{left}"/></g></defs>'
                 f"{''.join(self.body)}{cells}</svg>\n")
