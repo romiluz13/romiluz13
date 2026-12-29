@@ -17,7 +17,7 @@
 
 Also here: [ClawMongo](https://github.com/romiluz13/ClawMongo), [whatsapp_ai](https://github.com/romiluz13/whatsapp_ai), [pi-agent-skills](https://github.com/romiluz13/pi-agent-skills) and [llm-friendly-bench](https://github.com/romiluz13/llm-friendly-bench).
 
-Say hello on [LinkedIn](https://www.linkedin.com/in/rom-iluz) or at [rom@iluz.net](mailto:rom@iluz.net).
+I post what I learn building with coding agents on [X](https://x.com/romiluz01), and in Hebrew on [Instagram](https://www.instagram.com/agentic.eng/). Say hello on [LinkedIn](https://www.linkedin.com/in/rom-iluz) or at [rom@iluz.net](mailto:rom@iluz.net).
 
 <details>
 <summary>How does this page move?</summary>
