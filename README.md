@@ -15,10 +15,14 @@
 </tr>
 </table>
 
-**New, small and run with one command:**
+**New and small:**
 
 - `npx did-it-lie` checks what Claude Code said ("tests pass") against the commands its logs show. [did-it-lie](https://github.com/romiluz13/did-it-lie)
 - `npx whostarted` finds which coding agent started the process eating your Mac's memory. [whostarted](https://github.com/romiluz13/whostarted)
+- `npx lastgoodtake demo` keeps a picture of your web page at every prompt, so you can go back to the one you liked. [lastgoodtake](https://github.com/romiluz13/lastgoodtake)
+- `npx in-a-world` turns your repo into a movie trailer. Every line comes from a real git command. [in-a-world](https://github.com/romiluz13/in-a-world)
+- [3D-FOMO](https://3dfomo.pages.dev): which tools made the 3D posts you saw, and what they cost. [3d-fomo](https://github.com/romiluz13/3d-fomo)
+- Unshade measures how a web page draws a WebGL effect, then has Claude Code rebuild it with a new subject. [unshade](https://github.com/romiluz13/unshade)
 
 Also here: [ClawMongo](https://github.com/romiluz13/ClawMongo), [whatsapp_ai](https://github.com/romiluz13/whatsapp_ai), [pi-agent-skills](https://github.com/romiluz13/pi-agent-skills) and [llm-friendly-bench](https://github.com/romiluz13/llm-friendly-bench).
 
